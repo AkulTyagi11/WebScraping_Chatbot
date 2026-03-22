@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Scraping ChatBot</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h1 class="logo">🌐 ScrapBot</h1>
+            <p class="tagline">Paste a URL, ask anything.</p>
+
+            <div class="url-section">
+                <label for="url-input">Webpage URL</label>
+                <input
+                    id="url-input"
+                    type="url"
+                    placeholder="https://en.wikipedia.org/wiki/..."
+                />
+                <button id="scrape-btn">Scrape Page</button>
+            </div>
+
+            <div id="page-info" class="page-info hidden">
+                <h3 id="page-title"></h3>
+                <span id="page-chars"></span>
+            </div>
+
+            <div class="sidebar-footer">
+                <small>Powered by FastAPI + OpenAI</small>
+            </div>
+        </aside>
+
+        <!-- Chat area -->
+        <main class="chat-area">
+            <div id="messages" class="messages">
+                <div class="message bot">
+                    <div class="bubble">
+                        👋 Welcome! Paste a webpage URL on the left and click
+                        <strong>Scrape Page</strong>. Then ask me anything about
+                        its content.
+                    </div>
+                </div>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <input
+                    id="chat-input"
+                    type="text"
+                    placeholder="Ask a question about the scraped page…"
+                    autocomplete="off"
+                    disabled
+                />
+                <button type="submit" id="send-btn" disabled>Send</button>
+            </form>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
